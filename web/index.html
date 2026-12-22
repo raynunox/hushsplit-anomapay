@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HushSplit — split the bill, not your privacy</title>
+<style>body{font-family:system-ui;max-width:640px;margin:2rem auto;padding:0 1rem}
+.bar{height:16px;background:#eee;border-radius:8px;overflow:hidden}
+.fill{height:100%;background:#7c5cff;width:50%}button{padding:.6rem 1rem}</style></head>
+<body>
+<h1>HushSplit</h1>
+<p>Split a group bill on BNB Chain with AnomaPay shielded payments.
+The world sees progress. Only the organizer sees who paid.</p>
+<h2>Community dinner — USDT</h2>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p id="status">2 of 4 paid · 50% collected · names and amounts hidden</p>
+<button onclick="pay()">Pay my share privately (demo)</button>
+<p><small>Demo only: no funds move, no wallet, no private keys.
+Production path: AnomaPay shielded transfer to the organizer's Pay Address.</small></p>
+<script>let paid=2;function pay(){if(paid>=4)return;paid++;
+document.getElementById('fill').style.width=(paid*25)+'%';
+document.getElementById('status').textContent=
+paid+' of 4 paid · '+(paid*25)+'% collected · names and amounts hidden';}</script>
+</body></html>
